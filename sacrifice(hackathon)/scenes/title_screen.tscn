@@ -1,0 +1,74 @@
+[gd_scene load_steps=8 format=3 uid="uid://nwyussmol5ks"]
+
+[ext_resource type="Script" uid="uid://ff4yai15rs5y" path="res://scripts/start_button.gd" id="1_fgkus"]
+[ext_resource type="Script" uid="uid://bfev8lydeof1f" path="res://scripts/title_screen.gd" id="1_mgrm8"]
+[ext_resource type="Texture2D" uid="uid://c6fpuy1mjah12" path="res://assets/FunWood/Sacrifice.png" id="2_3yumr"]
+[ext_resource type="Theme" uid="uid://cejbe7rfq85lh" path="res://Styles/Default.tres" id="2_dc4i4"]
+[ext_resource type="Script" uid="uid://qe2x5jkwbje4" path="res://scripts/keybinds_button.gd" id="3_dc4i4"]
+[ext_resource type="FontFile" uid="uid://d2eke0ckyacxn" path="res://assets/fonts/PixelOperator8.ttf" id="3_e54dn"]
+[ext_resource type="Script" uid="uid://cd131oulu0675" path="res://scripts/quit_button.gd" id="4_e54dn"]
+
+[node name="TitleScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 57.0
+offset_top = -639.0
+offset_right = 57.0
+offset_bottom = -639.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mgrm8")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 555.0
+offset_right = 112.0
+offset_bottom = 595.0
+texture = ExtResource("2_3yumr")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(326, 717)
+zoom = Vector2(2.24, 2)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 91.0
+offset_top = 763.0
+offset_right = 197.0
+offset_bottom = 864.0
+alignment = 2
+
+[node name="StartButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("2_dc4i4")
+theme_override_constants/outline_size = 0
+theme_override_constants/icon_max_width = 4
+theme_override_constants/line_spacing = 1
+theme_override_fonts/font = ExtResource("3_e54dn")
+theme_override_font_sizes/font_size = 16
+text = "Start"
+text_direction = 1
+script = ExtResource("1_fgkus")
+
+[node name="KeybindsButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("2_dc4i4")
+theme_override_fonts/font = ExtResource("3_e54dn")
+text = "Controls"
+text_direction = 1
+script = ExtResource("3_dc4i4")
+
+[node name="QuitButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("2_dc4i4")
+theme_override_fonts/font = ExtResource("3_e54dn")
+text = "Quit"
+text_direction = 1
+script = ExtResource("4_e54dn")
+
+[connection signal="pressed" from="VBoxContainer/StartButton" to="VBoxContainer/StartButton" method="_on_pressed"]
+[connection signal="pressed" from="VBoxContainer/KeybindsButton" to="VBoxContainer/KeybindsButton" method="_on_pressed"]
+[connection signal="pressed" from="VBoxContainer/QuitButton" to="VBoxContainer/QuitButton" method="_on_pressed"]

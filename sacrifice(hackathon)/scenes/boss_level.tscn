@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://d21wif8yrrx82"]
+
+[sub_resource type="TileSet" id="TileSet_87eko"]
+
+[node name="Boss level" type="Node2D"]
+
+[node name="TileMap" type="TileMap" parent="."]
+tile_set = SubResource("TileSet_87eko")
+format = 2

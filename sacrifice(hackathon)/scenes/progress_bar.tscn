@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://clvv3l12vjo87"]
+
+[ext_resource type="Script" uid="uid://c0t2qfqfpm8r1" path="res://scripts/progress_bar.gd" id="1_vt3ux"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uwqm8"]
+bg_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_328ci"]
+bg_color = Color(0, 1, 0, 1)
+
+[node name="ProgressBar" type="ProgressBar"]
+offset_left = -36.0
+offset_top = 1.0
+offset_right = 37.0
+offset_bottom = 28.0
+theme_override_styles/background = SubResource("StyleBoxFlat_uwqm8")
+theme_override_styles/fill = SubResource("StyleBoxFlat_328ci")
+value = 60.0
+show_percentage = false
+script = ExtResource("1_vt3ux")
